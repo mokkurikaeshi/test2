@@ -1,0 +1,12 @@
+grasp_planner:
+  ros__parameters:
+    sdf_resolution: 0.002          # SDF voxel resolution [m]
+    sdf_padding: 0.05              # Padding around mesh bounds [m]
+    gripper_points: 500            # Number of gripper point cloud samples
+    collision_cost_weight: 1.0     # Weight for collision cost in optimization
+    smoothness_weight: 0.5         # Weight for path smoothness
+    max_penetration: 0.01          # Max allowed penetration depth [m]
+    optimizer_max_iter: 200        # L-BFGS-B max iterations
+    num_grasp_samples: 100         # Number of grasp candidates to sample
+    num_waypoints: 20              # Path waypoints
+    gripper_opening: 0.04          # Gripper opening during approach [m]

@@ -1,0 +1,55 @@
+# Impedance profile parameters for UR5/UR10 + FZI Compliance Controller
+# UR robots use position-based compliance via FZI Cartesian Compliance Controller
+impedance_profile:
+  ros__parameters:
+    # Phase: approach (collision-free region)
+    approach:
+      stiffness: [1000.0, 1000.0, 1000.0, 50.0, 50.0, 50.0]  # [Kx,Ky,Kz,Krx,Kry,Krz]
+      damping_ratio: 0.7
+    # Phase: contact (collision absorption region)
+    contact:
+      stiffness: [200.0, 200.0, 300.0, 10.0, 10.0, 10.0]
+      damping_ratio: 0.9
+    # Phase: grasp (final grasp acquisition)
+    grasp:
+      stiffness: [500.0, 500.0, 500.0, 30.0, 30.0, 30.0]
+      damping_ratio: 0.7
+    # SDF penetration to force conversion
+    contact_force_coefficient: 500.0  # [N/m]
+    # Phase classification
+    contact_cost_threshold: 0.000001  # Collision cost threshold for contact phase
+    grasp_phase_ratio: 0.15           # Last 15% of path = grasp phase
+
+# FZI Cartesian Compliance Controller configuration (for ros2_control)
+cartesian_compliance_controller:
+  ros__parameters:
+    end_effector_link: "tool0"
+    robot_base_link: "base_link"
+    ft_sensor_ref_link: "tool0"
+    compliance_ref_link: "tool0"
+    joints:
+      - shoulder_pan_joint
+      - shoulder_lift_joint
+      - elbow_joint
+      - wrist_1_joint
+      - wrist_2_joint
+      - wrist_3_joint
+    command_interfaces:
+      - position
+    stiffness:
+      trans_x: 500.0
+      trans_y: 500.0
+      trans_z: 500.0
+      rot_x: 20.0
+      rot_y: 20.0
+      rot_z: 20.0
+    solver:
+      error_scale: 0.5
+      iterations: 1
+    pd_gains:
+      trans_x: {p: 0.05}
+      trans_y: {p: 0.05}
+      trans_z: {p: 0.05}
+      rot_x: {p: 1.5}
+      rot_y: {p: 1.5}
+      rot_z: {p: 1.5}
